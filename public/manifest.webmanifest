@@ -1,0 +1,10 @@
+{
+  "name": "Ruleta de Premios JANO",
+  "short_name": "Ruleta JANO",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#082B7A",
+  "theme_color": "#082B7A",
+  "icons": [{ "src": "/apple-touch-icon.png", "sizes": "512x512", "type": "image/png" }]
+}
