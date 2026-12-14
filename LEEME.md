@@ -9,7 +9,7 @@ App web para girar una ruleta de premios desde un iPad. Todo se edita desde la m
 4. Opcional: dominio `ruleta.janorepuestos.cl` → CNAME en Cloudflare en modo **DNS only (nube gris)**.
 
 ## Logo
-Sube el logo oficial como `public/logo.png` (fondo transparente). Si no existe, se muestra solo el texto.
+El logo y el volante oficiales ya vienen incluidos en `src/assets/` (logo blanco para el fondo azul, logo azul para la tarjeta de premio, volante para el centro de la ruleta).
 
 ## En el iPad
 Abre la URL en Safari → Compartir → "Agregar a pantalla de inicio". Así abre a pantalla completa, como app.

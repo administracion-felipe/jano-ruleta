@@ -3,6 +3,9 @@ import {
   Settings, X, Plus, Trash2, ChevronUp, ChevronDown, Copy, Download, Upload,
   Volume2, VolumeX, Maximize, Minimize, Lock, History, Check, Shuffle, Eye, EyeOff,
 } from 'lucide-react'
+import logoWhite from './assets/logo-white.png'
+import logoBlue from './assets/logo-blue.png'
+import volante from './assets/volante.png'
 
 /* =========================================================
    Datos y almacenamiento
@@ -221,8 +224,8 @@ function Wheel({ segments, arcs, rotation, onSpin, spinning, pointerKick }) {
             const lines = String(s.label || '').split('\n').slice(0, 3)
             const longest = Math.max(...lines.map(l => l.length), 1)
             // tamaño de fuente según largo del texto y ancho del segmento
-            const byLen = 330 / Math.max(longest, 6) * 1.55
-            const bySpan = (a.span / 360) * 2 * Math.PI * (r * 0.62) / (lines.length * 1.15)
+            const byLen = (r * 0.56) / (Math.max(longest, 5) * 0.6)
+            const bySpan = (a.span / 360) * 2 * Math.PI * (r * 0.5) / (lines.length * 1.15)
             const fs = Math.max(18, Math.min(62, byLen, bySpan))
             return (
               <g key={s.id}>
@@ -230,13 +233,13 @@ function Wheel({ segments, arcs, rotation, onSpin, spinning, pointerKick }) {
                 <g transform={`rotate(${a.mid} ${c} ${c})`}>
                   <text
                     x={c}
-                    y={c - r * 0.6}
+                    y={c - r * 0.635}
                     fill={txt}
                     fontSize={fs}
                     fontWeight="800"
                     textAnchor="middle"
                     dominantBaseline="middle"
-                    transform={`rotate(-90 ${c} ${c - r * 0.6})`}
+                    transform={`rotate(-90 ${c} ${c - r * 0.635})`}
                     style={{ fontFamily: 'Inter, system-ui, sans-serif', letterSpacing: '-0.01em' }}
                   >
                     {lines.map((l, li) => (
@@ -256,8 +259,8 @@ function Wheel({ segments, arcs, rotation, onSpin, spinning, pointerKick }) {
         <circle cx={c} cy={c} r={r} fill="url(#shine)" pointerEvents="none" />
       </svg>
 
-      <button className="hub" onClick={onSpin} disabled={spinning} aria-label="Girar">
-        <span>{spinning ? '' : 'GIRAR'}</span>
+      <button className={`hub ${spinning ? 'spinning' : ''}`} onClick={onSpin} disabled={spinning} aria-label="Girar">
+        <img src={volante} alt="" draggable="false" style={{ transform: `rotate(${rotation}deg)` }} />
       </button>
     </div>
   )
@@ -401,10 +404,7 @@ export default function App() {
       <div className="bg-rays" />
       <header className="top">
         <div className="brand">
-          <img src="/logo.png" alt="" onError={e => { e.currentTarget.style.display = 'none' }} />
-          <div>
-            <div className="brand-name">JANO <b>Repuestos</b></div>
-          </div>
+          <img src={logoWhite} alt="JANO Repuestos" draggable="false" />
         </div>
         <div className="top-actions">
           <button className="icon-btn" onClick={() => setState(s => ({ ...s, settings: { ...s.settings, sound: !s.settings.sound } }))} aria-label="Sonido">
@@ -432,12 +432,17 @@ export default function App() {
             <button className="btn primary" onClick={() => setPinOpen(true)}><Settings size={18} /> Configurar premios</button>
           </div>
         )}
-        <div className="hint">{spinning ? '¡Girando!' : 'Toca la ruleta para girar'}</div>
+        {visible.length >= 2 && (
+          <button className="spin-btn" onClick={spin} disabled={spinning}>
+            {spinning ? '¡Girando…!' : '¡GIRAR!'}
+          </button>
+        )}
       </main>
 
       {result && !spinning && (
         <div className="overlay" onClick={() => setResult(null)}>
           <div className="result-card" onClick={e => e.stopPropagation()}>
+            <img className="result-logo" src={logoBlue} alt="JANO Repuestos" />
             <div className="result-kicker">{isLosing ? '¡Uy, casi!' : '¡Felicitaciones!'}</div>
             <div className="result-prize" style={{ background: result.color, color: contrastText(result.color) }}>
               {result.label.split('\n').map((l, i) => <div key={i}>{l}</div>)}
